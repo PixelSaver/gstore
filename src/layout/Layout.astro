@@ -1,0 +1,27 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="min-h-screen px-4 py-10 bg-yellow-500">
+    <main class="mx-auto h-max w-full max-w-3xl border-4 border-solid border-current px-4 py-2">
+      <Nav />
+      <slot />
+    </main>
+  </body>
+</html>
