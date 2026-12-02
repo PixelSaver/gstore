@@ -1,13 +1,19 @@
 ---
 import "../styles/global.css";
-import Nav from "../components/Nav.astro";
 
 interface Props {
   title: string;
-  description: string;
 }
 
-const { title, description } = Astro.props;
+const { title } = Astro.props;
+const hasLeft = Astro.slots.has("left");
+const hasRight = Astro.slots.has("right");
+const columns = {
+  "true-true": "md:grid-cols-[13rem_minmax(0,1fr)_13rem]",
+  "true-false": "md:grid-cols-[13rem_minmax(0,1fr)]",
+  "false-true": "md:grid-cols-[minmax(0,1fr)_13rem]",
+  "false-false": "",
+}[`${hasLeft}-${hasRight}`];
 ---
 
 <html lang="en">
@@ -15,13 +21,28 @@ const { title, description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
   </head>
   <body class="min-h-screen px-4 py-10 bg-yellow-500">
-    <main class="mx-auto h-max w-full max-w-3xl border-4 border-solid border-current px-4 py-2">
-      <Nav />
-      <slot />
-    </main>
+    <div class=`mx-auto grid w-[min(100%,72rem)] gap-4 p-4 ${columns}`>
+      <header class="border-4 md:col-span-full">
+        <slot name="header" />
+      </header>
+
+      {hasLeft && (
+        <aside class="order-2 border-4 md:order-0">
+          <slot name="left" />
+        </aside>
+      )}
+
+      <main class="order-1 border-4 md:order-0">
+        <slot />
+      </main>
+
+      {hasRight && (
+        <aside class="order-3 border-4 md:order-0">
+          <slot name="right" />
+        </aside>
+      )}
+    </div>
   </body>
 </html>
